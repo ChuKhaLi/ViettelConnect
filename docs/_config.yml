@@ -1,5 +1,5 @@
 title: ViettelConnect
-description: Community .NET SDK cho chữ ký số từ xa Viettel MySign (chưa phát hành)
+description: Community .NET SDK cho chữ ký số từ xa Viettel MySign
 url: https://chung-nd.id.vn
 baseurl: /ViettelConnect
 
@@ -29,7 +29,7 @@ aux_links:
 
 aux_links_new_tab: true
 
-footer_content: "ViettelConnect - giấy phép MIT. Dự án cộng đồng, không liên kết với Viettel-CA. Chưa phát hành, chưa kiểm chứng với tài khoản Viettel thật."
+footer_content: "ViettelConnect - giấy phép MIT. Dự án cộng đồng, không liên kết với Viettel-CA. Kiểu callback chưa kiểm với MySign thật."
 
 heading_anchors: true
 

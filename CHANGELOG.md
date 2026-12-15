@@ -4,7 +4,9 @@ All notable changes to ViettelConnect will be documented here. This project foll
 
 ## [Unreleased]
 
-Chưa phát hành. Kiểu ký hỏi trạng thái và đồng bộ đã chạy thành công với tài khoản MySign thật (15/12/2026); kiểu callback (tuỳ chọn) mới kiểm với máy chủ MySign giả trong repo.
+## [1.0.0] - 2026-12-15
+
+Bản phát hành đầu tiên. Kiểu ký hỏi trạng thái và đồng bộ đã chạy thành công với tài khoản MySign thật (15/12/2026); kiểu callback (tuỳ chọn) có trong gói nhưng mới kiểm với máy chủ MySign giả trong repo.
 
 ### Added
 

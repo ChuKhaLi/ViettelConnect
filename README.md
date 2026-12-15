@@ -2,7 +2,7 @@
 
 Community .NET SDK cho dịch vụ chữ ký số từ xa **Viettel MySign** (`ViettelConnect.MySign`): ký mã băm SHA-256, người ký duyệt từng yêu cầu trên ứng dụng MySign.
 
-> **Chưa phát hành.** Chưa có gói trên nuget.org; API công khai chưa ổn định. Ngày 15/12/2026 đã chạy thành công `RealAccountSmokeTests` với tài khoản MySign thật: đăng nhập, liệt kê chứng thư, ký một mã băm kiểu **hỏi trạng thái** (`async = 2`) và kiểu **đồng bộ** (`async = 0`), chữ ký kiểm được bằng khoá công khai của chứng thư. Kiểu **callback** (tuỳ chọn) vẫn mới chỉ được kiểm với máy chủ MySign giả trong repo (`tests/ViettelConnect.MySign.IntegrationTests/Fake`).
+> Gói NuGet: `dotnet add package ViettelConnect.MySign`. Kiểu ký **hỏi trạng thái** (`async = 2`, mặc định) và **đồng bộ** (`async = 0`) đã chạy thành công với tài khoản MySign thật (15/12/2026): đăng nhập, liệt kê chứng thư, ký mã băm, chữ ký kiểm được bằng khoá công khai của chứng thư. Kiểu **callback** (`async = 3`, tuỳ chọn) có trong gói nhưng **chưa kiểm với MySign thật** — mới chỉ kiểm với máy chủ MySign giả trong repo.
 
 Giấy phép: MIT. Dự án cộng đồng, không liên kết với Viettel-CA.
 
