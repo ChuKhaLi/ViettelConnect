@@ -32,8 +32,8 @@ currently only) package is **`ViettelConnect.MySign`** — remote signing via Vi
 
 ## Hard rules
 
-- **No PDF library, no AGPL/GPL dependency.** Dependencies limited to `Microsoft.Extensions.*` +
-  `System.Text.Json` (as MisaConnect). License is MIT.
+- **No PDF library, no AGPL/GPL dependency.** Dependencies limited to `Microsoft.Extensions.*` (same
+  major as the TFM: 8.x for net8.0, 10.x for net10.0) + in-box `System.Text.Json`. License is MIT.
 - **Never log or surface** `client_secret`, access tokens, signatures, or signer identifiers in plain
   text. Raw Viettel error bodies only behind an explicit diagnostic opt-in flag.
 - Public API must not leak wire details (`async` codes, OIDs, base64 document names).
@@ -62,8 +62,8 @@ currently only) package is **`ViettelConnect.MySign`** — remote signing via Vi
 
 ## Build & test
 
-Repo is docs-only until plan Task 1 scaffolds the solution (.NET SDK 10 via `global.json`,
-target `net8.0`, Central Package Management, xUnit).
+.NET SDK 10 via `global.json`; every project targets `net8.0;net10.0` (tests run on both), Central
+Package Management (per-TFM `Microsoft.Extensions.*` versions), xUnit.
 
 ```
 dotnet build ViettelConnect.slnx

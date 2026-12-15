@@ -21,8 +21,8 @@ updates:
       day: monday
       timezone: Asia/Ho_Chi_Minh
     open-pull-requests-limit: 5
-    # SDK nhắm net8.0 và giữ Microsoft.Extensions.* / System.Text.Json ở dòng 8.x để ứng dụng .NET 8
-    # dùng được; lên major (9.x, 10.x) sẽ ép ứng dụng nâng theo — chỉ nhận bản minor/patch.
+    # SDK nhắm net8.0 + net10.0; Directory.Packages.props khai phiên bản theo TFM (net8 -> 8.x, net10 -> 10.x).
+    # Chặn major để bản net8 không bị đẩy lên 10.x (ép ứng dụng .NET 8 nâng theo) — chỉ nhận minor/patch.
     ignore:
       - dependency-name: "Microsoft.Extensions.*"
         update-types: ["version-update:semver-major"]
