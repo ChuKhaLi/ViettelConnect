@@ -29,6 +29,6 @@ SDK **chỉ ký mã băm SHA-256** và trả chữ ký thô cùng chuỗi chứn
 ## Lưu ý
 
 - `DocumentId` do ứng dụng đặt, dùng để ghép chữ ký khi ký nhiều tài liệu trong một lần xác nhận. Giá trị này không bao giờ được gửi làm `document_id`: SDK tự đánh số tài liệu 1..n theo thứ tự trong yêu cầu và ánh xạ ngược khi nhận chữ ký. Nó chỉ được dùng (sau khi bỏ dấu, lọc ký tự và base64) làm nhãn hiển thị dự phòng khi `DisplayName` rỗng sau khi chuẩn hoá.
-- Chữ ký là RSA PKCS#1 v1.5 trên SHA-256 (thuật toán ký `rsaEncryption`). Chưa kiểm chứng với MySign thật; test `RealAccountSmokeTests` sẽ kiểm điều này khi có tài khoản.
+- Chữ ký là RSA PKCS#1 v1.5 trên SHA-256 (thuật toán ký `rsaEncryption`). Đã kiểm với MySign thật (15/12/2026): `RealAccountSmokeTests` xác minh chữ ký bằng `RSA.VerifyHash` (SHA-256, PKCS#1) với chứng thư đầu chuỗi.
 - Mỗi lần gọi ký là một yêu cầu xác nhận trên điện thoại người ký; gộp nhiều tài liệu vào một yêu cầu khi cần.
 - Repo này không chứa mã phụ thuộc thư viện PDF nào.

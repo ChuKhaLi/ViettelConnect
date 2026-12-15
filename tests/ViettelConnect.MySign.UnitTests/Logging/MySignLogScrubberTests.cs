@@ -17,6 +17,8 @@ public class MySignLogScrubberTests
     [InlineData("{\"signatures\":[\"c2ln\",\"c2lnMg==\"]}", "c2lnMg==")]
     [InlineData("{\"hash\":[\"aGFzaA==\"]}", "aGFzaA==")]
     [InlineData("{\"signature\":\"c2ln\"}", "c2ln")]
+    [InlineData("{\"phone_number\":\"0900000001\"}", "0900000001")]
+    [InlineData("{\"subscriber_id\":\"CA_MYSIGN000000000000_0\"}", "CA_MYSIGN000000000000_0")]
     public void Sensitive_values_are_replaced_with_redacted(string input, string secret)
     {
         var output = MySignLogScrubber.Scrub(input);

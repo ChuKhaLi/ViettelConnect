@@ -35,7 +35,7 @@ dotnet user-secrets set "Viettel:MySign:UserId" "<user_id>"
 | Khoá | Ý nghĩa |
 | --- | --- |
 | `BaseUrl` | Mặc định `https://remotesigning.viettel.vn/vtss/service`. |
-| `ClientId`, `ClientSecret`, `ProfileId`, `UserId` | Bắt buộc ở `CredentialsMode = Static` (mặc định). |
+| `ClientId`, `ClientSecret`, `ProfileId`, `UserId` | Bắt buộc ở `CredentialsMode = Static` (mặc định). Ba giá trị đầu Viettel cấp cho hệ thống tích hợp; `UserId` là tên tài khoản MySign của người ký (tài khoản cá nhân: số CCCD, không tiền tố). |
 | `CredentialsMode` | `Static` hoặc `Dynamic` (lấy theo lời gọi qua `IMySignCredentialsAccessor`, dùng khi mỗi lab / mỗi người ký có thông tin riêng). |
 | `SignMode` | `Polling` (mặc định) hoặc `Synchronous`. Callback dùng `BeginSignHashesAsync`. |
 | `Polling:Interval`, `Polling:TotalTimeout` | Chu kỳ hỏi (3 giây) và tổng thời gian chờ người ký (5 phút). |
@@ -43,7 +43,7 @@ dotnet user-secrets set "Viettel:MySign:UserId" "<user_id>"
 | `Errors:IncludeRawErrorMessage` | Chỉ bật khi chẩn đoán; cho thông điệp lỗi thô của Viettel xuất hiện. |
 | `Callback:ClientId`, `ClientSecret`, `TokenLifetime` | Cặp client Viettel dùng khi gọi endpoint callback của bạn; token sống 1 giờ mặc định. |
 | `Callback:PendingMaxAge` | Thời gian kho giao dịch chờ mặc định (trong bộ nhớ) giữ một giao dịch callback chưa có kết quả; mặc định 24 giờ. |
-| `Advanced:PollingAsyncCode` | Tuỳ chọn ẩn, mặc định 2, chưa kiểm chứng (tài liệu Viettel ghi 1 ở một mục, 2 ở mục khác). |
+| `Advanced:PollingAsyncCode` | Tuỳ chọn ẩn, mặc định 2 — đã ký thật được với giá trị này (tài liệu Viettel ghi 1 ở một mục, 2 ở mục khác). |
 | `Advanced:HttpTimeout` | Thời gian chờ một lời gọi HTTP; mặc định `Polling:TotalTimeout` + 1 phút, không bao giờ vô hạn. |
 
 ## 2. Đăng ký DI

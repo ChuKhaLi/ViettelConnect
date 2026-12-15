@@ -4,7 +4,7 @@ All notable changes to ViettelConnect will be documented here. This project foll
 
 ## [Unreleased]
 
-Chưa phát hành; chưa kiểm chứng với tài khoản Viettel thật (chỉ máy chủ MySign giả trong repo).
+Chưa phát hành. Kiểu ký hỏi trạng thái đã chạy thành công với tài khoản MySign thật (15/12/2026); kiểu đồng bộ và callback mới kiểm với máy chủ MySign giả trong repo.
 
 ### Added
 
@@ -12,3 +12,5 @@ Chưa phát hành; chưa kiểm chứng với tài khoản Viettel thật (chỉ
 - Samples: `ViettelConnect.MySign.Sample.Console` và `ViettelConnect.MySign.Sample.Api` (hai endpoint callback).
 - Trang tài liệu `docs/` (just-the-docs), gồm hướng dẫn ký PDF bằng thư viện của ứng dụng.
 - Test `RealAccount` (bỏ qua khi thiếu `VIETTEL_MYSIGN_*`), workflow `integration.yml` (chạy tay) và `release.yml` (chưa dùng).
+- Mã lỗi `59009` (user_id không tồn tại / chưa kích hoạt, quan sát với MySign thật) thuộc nhóm `Authentication`, kèm gợi ý trong thông điệp lỗi.
+- Bộ che log che thêm `phone_number` và `subscriber_id` (thông tin người ký trong phản hồi `certificates/info`).

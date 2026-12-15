@@ -7,7 +7,7 @@ nav_order: 2
 
 # Các kiểu ký
 
-Cả ba kiểu đều chỉ ký mã băm và đều cần người ký xác nhận trên ứng dụng MySign. **Chưa kiểu nào được kiểm chứng với MySign thật.**
+Cả ba kiểu đều chỉ ký mã băm và đều cần người ký xác nhận trên ứng dụng MySign. **Kiểu hỏi trạng thái đã chạy thành công với MySign thật (15/12/2026); đồng bộ và callback chưa.** Yêu cầu không được xác nhận hết hạn sau khoảng 2 phút.
 
 | Kiểu | Cấu hình / gọi | Hành vi |
 | --- | --- | --- |

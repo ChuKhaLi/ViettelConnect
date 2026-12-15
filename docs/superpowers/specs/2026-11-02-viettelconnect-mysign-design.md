@@ -154,3 +154,6 @@ Chủ dự án chốt: **không phát hành gì lên nuget.org cho tới khi ký
   nhận kết quả, chữ ký kiểm tra được bằng chứng thư lấy từ `certificates/info`; chỉnh code theo
   hành vi thật (vd giá trị `async`); rồi mới giữ tên gói, cấu hình `NUGET_API_KEY`, bật GitHub
   Pages và gắn tag `v1.0.0`.
+  - Tiến độ (15/12/2026): **hỏi trạng thái** (`async = 2`) đã ký thật + kiểm chữ ký thành công;
+    **đồng bộ** và **callback** chưa chạy thật. Câu 7 ở §7 đã có câu trả lời (`2`); câu 4: yêu cầu
+    hết hạn sau khoảng 2 phút. Mã `59009` (user_id không tồn tại) đã thêm vào danh mục lỗi.

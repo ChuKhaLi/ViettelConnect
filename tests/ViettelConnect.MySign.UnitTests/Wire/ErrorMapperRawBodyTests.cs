@@ -20,6 +20,20 @@ public class ErrorMapperRawBodyTests
     }
 
     [Fact]
+    public void Unknown_user_id_is_authentication_with_hint_and_no_raw_body_by_default()
+    {
+        // Phản hồi thật của Viettel (15/12/2026) khi user_id không tồn tại / chưa kích hoạt: HTTP 404, mã 59009.
+        var raw = "{\"error\":\"59009\",\"error_description\":\"Failed to process request - User ID does not exist\"}";
+
+        var ex = ErrorMapper.FromHttpError("login", 404, new ErrorDto { Error = "59009" }, raw, includeRaw: false, "s", "corr");
+
+        Assert.Equal(MySignErrorCategory.Authentication, ex.Category);
+        Assert.Equal("59009", ex.RawCode);
+        Assert.Contains("user_id", ex.Detail);
+        Assert.DoesNotContain("Failed to process request", ex.Detail);
+    }
+
+    [Fact]
     public void Sign_timeout_code_yields_timeout_exception()
     {
         var ex = ErrorMapper.FromHttpError("signHash", 400, new ErrorDto { Error = "58061" }, null, includeRaw: false, "s", "corr");

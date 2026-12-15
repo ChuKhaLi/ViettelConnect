@@ -5,7 +5,7 @@ namespace ViettelConnect.MySign.Infrastructure.Logging;
 /// <summary>
 /// Che các chuỗi nhạy cảm trước khi chúng tới log hoặc thông điệp lỗi: <c>client_secret</c>, access/refresh
 /// token, header <c>Authorization</c>/<c>Bearer</c>, <c>sad</c> (cả dạng JSON lẫn <c>name=value</c> form/query), định danh người ký (<c>user_id</c>,
-/// <c>profile_id</c>), mã băm và chữ ký (giá trị chuỗi có escape, mảng, hoặc số/true/false/null), cùng mọi chuỗi
+/// <c>profile_id</c>, cùng <c>phone_number</c>/<c>subscriber_id</c> của người ký trong phản hồi <c>certificates/info</c>), mã băm và chữ ký (giá trị chuỗi có escape, mảng, hoặc số/true/false/null), cùng mọi chuỗi
 /// base64 dài từ 32 ký tự — trừ chuỗi chỉ gồm hex và ngắn hơn 40 ký tự (GUID "N", mã 32 hex) để log còn đối soát được.
 /// </summary>
 internal static class MySignLogScrubber
@@ -22,7 +22,7 @@ internal static class MySignLogScrubber
 
     private const string SensitiveNames =
         "client_secret|access_token|refresh_token|token|authorization|sad|user_id|userId|profile_id|profileId|" +
-        "signature|signatures|hash|hashes|certificates";
+        "signature|signatures|hash|hashes|certificates|phone_number|phoneNumber|subscriber_id|subscriberId";
 
     // Chuỗi JSON (có escape \" và \\), mảng (phần tử chuỗi có thể chứa "]"), hoặc giá trị vô hướng không có ngoặc kép.
     private const string JsonString = @"""(?:[^""\\]|\\.)*""";
