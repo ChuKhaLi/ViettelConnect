@@ -4,6 +4,8 @@ All notable changes to ViettelConnect will be documented here. This project foll
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-15
+
 ### Changed
 
 - Gói NuGet có icon; README có badge, link tuyệt đối (hiển thị đúng trên nuget.org), mục Cài đặt và Phát hành.
