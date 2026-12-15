@@ -158,6 +158,6 @@ Chủ dự án chốt: **không phát hành gì lên nuget.org cho tới khi ký
     là tuỳ chọn. **Callback không chặn 1.0.0**: vẫn nằm trong gói nhưng docs/README ghi rõ *chưa
     kiểm với MySign thật* cho tới khi Viettel trả lời cách đăng ký callback (§7 câu 6) và chạy thật
     xong. Kiểu nào chưa chạy thật cũng phải được ghi như vậy trong docs lúc phát hành.
-  - Tiến độ (15/12/2026): **hỏi trạng thái** (`async = 2`) đã ký thật + kiểm chữ ký thành công;
-    **đồng bộ** và **callback** chưa chạy thật. Câu 7 ở §7 đã có câu trả lời (`2`); câu 4: yêu cầu
+  - Tiến độ (15/12/2026): **hỏi trạng thái** (`async = 2`) và **đồng bộ** (`async = 0`) đã ký thật +
+    kiểm chữ ký thành công → điều kiện ký thật của Mốc 2 đã đạt; **callback** chưa chạy thật. Câu 7 ở §7 đã có câu trả lời (`2`); câu 4: yêu cầu
     hết hạn sau khoảng 2 phút. Mã `59009` (user_id không tồn tại) đã thêm vào danh mục lỗi.
