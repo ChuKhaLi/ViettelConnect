@@ -36,7 +36,7 @@ public sealed class DisplayLabelEncoderTests
     };
 
     [Theory]
-    [MemberData(nameof(LoneSurrogates))]
+    [MemberData(nameof(LoneSurrogates), DisableDiscoveryEnumeration = true)] // Tuần tự hoá lúc khám phá đổi surrogate lẻ thành U+FFFD.
     public void Encode_lone_surrogates_do_not_throw(string label, string fallback, string expected)
     {
         Assert.Contains(label, char.IsSurrogate);
