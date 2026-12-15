@@ -150,10 +150,14 @@ Chủ dự án chốt: **không phát hành gì lên nuget.org cho tới khi ký
 - **Mốc 1 — code xong (kế hoạch này dừng ở đây):** toàn bộ mục tiêu §2 có code + test, CI xanh
   với máy chủ giả, workflow release + trang docs viết sẵn nhưng **chưa gắn tag, chưa publish**.
   API công khai chưa đóng băng — được sửa thoải mái khi gặp hành vi thật của Viettel.
-- **Mốc 2 — phát hành 1.0.0 (việc sau, khi có tài khoản):** ký thật được một mã băm qua cả ba kiểu
-  nhận kết quả, chữ ký kiểm tra được bằng chứng thư lấy từ `certificates/info`; chỉnh code theo
-  hành vi thật (vd giá trị `async`); rồi mới giữ tên gói, cấu hình `NUGET_API_KEY`, bật GitHub
-  Pages và gắn tag `v1.0.0`.
+- **Mốc 2 — phát hành 1.0.0 (việc sau, khi có tài khoản):** ký thật được một mã băm bằng kiểu
+  **hỏi trạng thái** (mặc định) — và **đồng bộ** nếu chạy thật được trước khi phát hành — chữ ký kiểm
+  tra được bằng chứng thư lấy từ `certificates/info`; chỉnh code theo hành vi thật (vd giá trị
+  `async`); rồi mới giữ tên gói, cấu hình `NUGET_API_KEY`, bật GitHub Pages và gắn tag `v1.0.0`.
+  - Chủ dự án chốt (15/12/2026): ba kiểu nhận kết quả thay thế nhau, ứng dụng chỉ cần một; callback
+    là tuỳ chọn. **Callback không chặn 1.0.0**: vẫn nằm trong gói nhưng docs/README ghi rõ *chưa
+    kiểm với MySign thật* cho tới khi Viettel trả lời cách đăng ký callback (§7 câu 6) và chạy thật
+    xong. Kiểu nào chưa chạy thật cũng phải được ghi như vậy trong docs lúc phát hành.
   - Tiến độ (15/12/2026): **hỏi trạng thái** (`async = 2`) đã ký thật + kiểm chữ ký thành công;
     **đồng bộ** và **callback** chưa chạy thật. Câu 7 ở §7 đã có câu trả lời (`2`); câu 4: yêu cầu
     hết hạn sau khoảng 2 phút. Mã `59009` (user_id không tồn tại) đã thêm vào danh mục lỗi.
