@@ -61,3 +61,6 @@ nunit-*.xml
 
 # Tài liệu Viettel tải về (bản quyền Viettel-CA, không commit)
 .local/
+
+# Playwright MCP session artifacts (local browser automation)
+.playwright-mcp/
