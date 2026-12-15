@@ -11,7 +11,7 @@ nav_order: 1
 dotnet add package ViettelConnect.MySign
 ```
 
-Gói [ViettelConnect.MySign](https://www.nuget.org/packages/ViettelConnect.MySign) hỗ trợ `net8.0` trở lên.
+Gói [ViettelConnect.MySign](https://www.nuget.org/packages/ViettelConnect.MySign) nhắm `net8.0` và `net10.0` (dùng được cho mọi ứng dụng .NET 8 trở lên).
 
 ## 1. Cấu hình
 

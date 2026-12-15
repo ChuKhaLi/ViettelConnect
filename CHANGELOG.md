@@ -4,6 +4,16 @@ All notable changes to ViettelConnect will be documented here. This project foll
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-15
+
+### Added
+
+- Hỗ trợ **.NET 10**: gói nhắm `net8.0` và `net10.0`. Bản `net10.0` dùng `Microsoft.Extensions.*` 10.x, bản `net8.0` giữ 8.x — ứng dụng .NET 8 không bị ép nâng. Toàn bộ test chạy trên cả hai.
+
+### Changed
+
+- Bỏ phụ thuộc gói `System.Text.Json`: dùng bản có sẵn trong framework (.NET 8 và .NET 10 đều có).
+
 ## [1.0.1] - 2026-12-15
 
 ### Changed

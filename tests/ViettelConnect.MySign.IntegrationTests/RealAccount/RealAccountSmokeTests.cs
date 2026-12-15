@@ -59,7 +59,11 @@ public class RealAccountSmokeTests
         Assert.NotEmpty(result.Certificate.Chain);
 
         // signAlgo của SDK là rsaEncryption (PKCS#1 v1.5) trên SHA-256; chứng thư người ký đứng đầu chuỗi.
+#if NET9_0_OR_GREATER
+        using var signer = X509CertificateLoader.LoadCertificate(result.Certificate.Chain[0]);
+#else
         using var signer = new X509Certificate2(result.Certificate.Chain[0]);
+#endif
         using var rsa = signer.GetRSAPublicKey();
         Assert.NotNull(rsa);
         Assert.True(rsa.VerifyHash(hash, signature.Signature, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1));

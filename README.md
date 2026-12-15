@@ -4,7 +4,7 @@
 [![NuGet downloads](https://img.shields.io/nuget/dt/ViettelConnect.MySign?logo=nuget&label=downloads)](https://www.nuget.org/packages/ViettelConnect.MySign)
 [![CI](https://github.com/ChuKhaLi/ViettelConnect/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ChuKhaLi/ViettelConnect/actions/workflows/ci.yml)
 [![Release](https://github.com/ChuKhaLi/ViettelConnect/actions/workflows/release.yml/badge.svg)](https://github.com/ChuKhaLi/ViettelConnect/actions/workflows/release.yml)
-[![.NET 8+](https://img.shields.io/badge/.NET-8%2B-512BD4?logo=dotnet)](https://dotnet.microsoft.com/)
+[![.NET 8 | 10](https://img.shields.io/badge/.NET-8%20%7C%2010-512BD4?logo=dotnet)](https://dotnet.microsoft.com/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/ChuKhaLi/ViettelConnect/blob/main/LICENSE)
 
 [NuGet](https://www.nuget.org/packages/ViettelConnect.MySign) ·
@@ -39,7 +39,7 @@ Phạm vi: chỉ SHA-256 hash. SDK không dựng chữ ký PDF và không kèm t
 dotnet add package ViettelConnect.MySign
 ```
 
-Hỗ trợ `net8.0` trở lên. Phụ thuộc chỉ gồm `Microsoft.Extensions.*` và `System.Text.Json`; không kèm thư viện PDF.
+Nhắm `net8.0` và `net10.0` (dùng được cho mọi ứng dụng .NET 8 trở lên). Phụ thuộc chỉ gồm `Microsoft.Extensions.*` cùng major với framework (8.x cho net8, 10.x cho net10); không kèm thư viện PDF.
 
 ## Dùng thử
 
