@@ -133,6 +133,8 @@ internal static class ServiceCollectionExtensions
         services.TryAddScoped<PollSignStatus>();
         services.TryAddScoped<SignHashes>();
         services.TryAddScoped<BeginSignHashes>();
+        services.TryAddScoped<SubmitSignHashes>();
+        services.TryAddScoped<GetSignStatus>();
         services.TryAddScoped(sp => new HandleCallbackResult(
             sp.GetRequiredService<ICallbackTokenStore>(),
             sp.GetRequiredService<IPendingSignatureStore>(),

@@ -4,6 +4,12 @@ All notable changes to ViettelConnect will be documented here. This project foll
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-15
+
+### Added
+
+- Kiểu hỏi trạng thái tách đôi, cho ứng dụng không giữ được request/worker chờ người ký: `SubmitSignHashesAsync` (gửi yêu cầu, trả ngay `TransactionId` + chứng thư) và `GetSignStatusAsync(transactionId, documentIds)` (hỏi đúng một lần, trả `SignStatusDto` với `SignTransactionStatus` Pending/Succeeded/Rejected/TimedOut/Failed và `SignFailureReason` khi thất bại). Không giữ trạng thái trong SDK.
+
 ## [1.1.0] - 2026-12-15
 
 ### Added

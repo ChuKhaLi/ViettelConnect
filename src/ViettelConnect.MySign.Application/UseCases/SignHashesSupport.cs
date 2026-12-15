@@ -71,6 +71,14 @@ internal static class SignHashesSupport
             asyncCode,
             sad);
 
+    /// <summary>Nhóm lỗi cho trạng thái giao dịch "thất bại" theo mã trạng thái gốc của Viettel.</summary>
+    public static MySignErrorCategory FailedCategory(string? rawStatus) => rawStatus switch
+    {
+        "4005" => MySignErrorCategory.InsufficientQuota,
+        "4006" or "13003" or "13004" => MySignErrorCategory.CertificateInvalid,
+        _ => MySignErrorCategory.SignFailed,
+    };
+
     public static MySignException Fail(ICorrelationIdAccessor correlation, MySignErrorCategory category, string detail) =>
         new(category, rawCode: null, detail, correlation.Current);
 }

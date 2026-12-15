@@ -29,6 +29,7 @@ Giấy phép: MIT. Dự án cộng đồng, không liên kết với Viettel-CA.
 | Liệt kê chứng thư | `ListCertificatesAsync` | Kèm chuỗi chứng thư DER. |
 | Ký mã băm, đồng bộ | `SignHashesAsync` với `SignMode = Synchronous` | Một lời gọi chờ người ký xác nhận. Đã ký thật được (15/12/2026). |
 | Ký mã băm, hỏi trạng thái | `SignHashesAsync` với `SignMode = Polling` (mặc định) | Đã ký thật được với `async = 2` (15/12/2026). |
+| Ký mã băm, hỏi trạng thái tách đôi | `SubmitSignHashesAsync` + `GetSignStatusAsync` | Submit trả ngay mã giao dịch; ứng dụng tự hỏi, mỗi lần một lời gọi. Dùng khi không giữ được request chờ người ký. |
 | Ký mã băm, callback | `BeginSignHashesAsync` + `HandleCallbackTokenRequestAsync` + `HandleCallbackResultAsync` | Ứng dụng host hai endpoint. |
 
 Phạm vi: chỉ SHA-256 hash. SDK không dựng chữ ký PDF và không kèm thư viện PDF (xem [hướng dẫn ký PDF](https://github.com/ChuKhaLi/ViettelConnect/blob/main/docs/mysign/pdf-signing-guidance.md)). Thông tin đăng nhập theo từng người ký và từng đơn vị (lab).
