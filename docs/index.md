@@ -15,7 +15,12 @@ Community .NET SDK cho dịch vụ chữ ký số từ xa **Viettel MySign**: �
 > Kiểu ký **hỏi trạng thái** (`async = 2`, mặc định) và **đồng bộ** (`async = 0`) đã chạy thành công với tài khoản MySign thật (15/12/2026): đăng nhập, liệt kê chứng thư, ký mã băm, chữ ký kiểm được bằng khoá công khai của chứng thư. Kiểu **callback** (`async = 3`, tuỳ chọn) có trong gói nhưng **chưa kiểm với MySign thật** — mới chỉ kiểm với máy chủ MySign giả trong repo.
 
 [Bắt đầu với MySign](./mysign/getting-started){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
+[NuGet](https://www.nuget.org/packages/ViettelConnect.MySign){: .btn .fs-5 .mb-4 .mb-md-0 .mr-2 }
 [Xem trên GitHub](https://github.com/ChuKhaLi/ViettelConnect){: .btn .fs-5 .mb-4 .mb-md-0 }
+
+```
+dotnet add package ViettelConnect.MySign
+```
 
 ---
 

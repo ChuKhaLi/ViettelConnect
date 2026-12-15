@@ -7,7 +7,11 @@ nav_order: 1
 
 # Bắt đầu
 
-> Gói chưa có trên nuget.org. Hiện chỉ dùng được bằng tham chiếu project (`ViettelConnect.MySign.Client`).
+```
+dotnet add package ViettelConnect.MySign
+```
+
+Gói [ViettelConnect.MySign](https://www.nuget.org/packages/ViettelConnect.MySign) hỗ trợ `net8.0` trở lên.
 
 ## 1. Cấu hình
 
