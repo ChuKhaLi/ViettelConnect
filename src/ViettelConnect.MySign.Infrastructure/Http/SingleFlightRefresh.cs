@@ -26,12 +26,27 @@ internal sealed class SingleFlightRefresh
         ArgumentNullException.ThrowIfNull(cacheKey);
         ArgumentNullException.ThrowIfNull(factory);
 
-        Lazy<Task<AccessToken>>? installed = null;
-        var slot = _slots.GetOrAdd(cacheKey, _ =>
+        Lazy<Task<AccessToken>>? installed;
+        Lazy<Task<AccessToken>> slot;
+        while (true)
         {
-            installed = new Lazy<Task<AccessToken>>(() => factory(CancellationToken.None), LazyThreadSafetyMode.ExecutionAndPublication);
-            return installed;
-        });
+            installed = null;
+            slot = _slots.GetOrAdd(cacheKey, _ =>
+            {
+                installed = new Lazy<Task<AccessToken>>(() => factory(CancellationToken.None), LazyThreadSafetyMode.ExecutionAndPublication);
+                return installed;
+            });
+
+            // Lượt đã xong nhưng continuation xoá ô chưa chạy: không nhập lại (sẽ nhận lại đúng token vừa bị từ chối).
+            // Tự gỡ ô cũ (chỉ khi vẫn là ô đó) rồi thử lại để bắt đầu lượt mới.
+            if (!ReferenceEquals(slot, installed) && slot.IsValueCreated && slot.Value.IsCompleted)
+            {
+                _slots.TryRemove(new KeyValuePair<string, Lazy<Task<AccessToken>>>(cacheKey, slot));
+                continue;
+            }
+
+            break;
+        }
 
         var task = slot.Value;
 
