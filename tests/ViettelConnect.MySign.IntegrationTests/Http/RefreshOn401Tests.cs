@@ -313,7 +313,7 @@ public class RefreshOn401Tests
             await pipeline.Wire.GetCertificatesAsync(creds, CancellationToken.None);
             await pipeline.Wire.GetCertificatesAsync(creds, CancellationToken.None);
 
-            Assert.Single(logger.Lines.Where(l => l.Level == LogLevel.Warning));
+            Assert.Single(logger.Lines, l => l.Level == LogLevel.Warning);
         }
     }
 }
