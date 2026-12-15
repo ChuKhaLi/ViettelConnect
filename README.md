@@ -1,8 +1,24 @@
 # ViettelConnect
 
+[![NuGet](https://img.shields.io/nuget/v/ViettelConnect.MySign?logo=nuget&label=ViettelConnect.MySign)](https://www.nuget.org/packages/ViettelConnect.MySign)
+[![NuGet downloads](https://img.shields.io/nuget/dt/ViettelConnect.MySign?logo=nuget&label=downloads)](https://www.nuget.org/packages/ViettelConnect.MySign)
+[![CI](https://github.com/ChuKhaLi/ViettelConnect/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ChuKhaLi/ViettelConnect/actions/workflows/ci.yml)
+[![Release](https://github.com/ChuKhaLi/ViettelConnect/actions/workflows/release.yml/badge.svg)](https://github.com/ChuKhaLi/ViettelConnect/actions/workflows/release.yml)
+[![.NET 8+](https://img.shields.io/badge/.NET-8%2B-512BD4?logo=dotnet)](https://dotnet.microsoft.com/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/ChuKhaLi/ViettelConnect/blob/main/LICENSE)
+
+[NuGet](https://www.nuget.org/packages/ViettelConnect.MySign) ·
+[Tài liệu](https://github.com/ChuKhaLi/ViettelConnect/blob/main/docs/mysign/getting-started.md) ·
+[Các kiểu ký](https://github.com/ChuKhaLi/ViettelConnect/blob/main/docs/mysign/signing-modes.md) ·
+[Xử lý lỗi](https://github.com/ChuKhaLi/ViettelConnect/blob/main/docs/mysign/errors.md) ·
+[Callback](https://github.com/ChuKhaLi/ViettelConnect/blob/main/docs/mysign/callback.md) ·
+[Ký PDF](https://github.com/ChuKhaLi/ViettelConnect/blob/main/docs/mysign/pdf-signing-guidance.md) ·
+[Changelog](https://github.com/ChuKhaLi/ViettelConnect/blob/main/CHANGELOG.md) ·
+[Releases](https://github.com/ChuKhaLi/ViettelConnect/releases)
+
 Community .NET SDK cho dịch vụ chữ ký số từ xa **Viettel MySign** (`ViettelConnect.MySign`): ký mã băm SHA-256, người ký duyệt từng yêu cầu trên ứng dụng MySign.
 
-> Gói NuGet: `dotnet add package ViettelConnect.MySign`. Kiểu ký **hỏi trạng thái** (`async = 2`, mặc định) và **đồng bộ** (`async = 0`) đã chạy thành công với tài khoản MySign thật (15/12/2026): đăng nhập, liệt kê chứng thư, ký mã băm, chữ ký kiểm được bằng khoá công khai của chứng thư. Kiểu **callback** (`async = 3`, tuỳ chọn) có trong gói nhưng **chưa kiểm với MySign thật** — mới chỉ kiểm với máy chủ MySign giả trong repo.
+> Kiểu ký **hỏi trạng thái** (`async = 2`, mặc định) và **đồng bộ** (`async = 0`) đã chạy thành công với tài khoản MySign thật (15/12/2026): đăng nhập, liệt kê chứng thư, ký mã băm, chữ ký kiểm được bằng khoá công khai của chứng thư. Kiểu **callback** (`async = 3`, tuỳ chọn) có trong gói nhưng **chưa kiểm với MySign thật** — mới chỉ kiểm với máy chủ MySign giả trong repo.
 
 Giấy phép: MIT. Dự án cộng đồng, không liên kết với Viettel-CA.
 
@@ -15,11 +31,17 @@ Giấy phép: MIT. Dự án cộng đồng, không liên kết với Viettel-CA.
 | Ký mã băm, hỏi trạng thái | `SignHashesAsync` với `SignMode = Polling` (mặc định) | Đã ký thật được với `async = 2` (15/12/2026). |
 | Ký mã băm, callback | `BeginSignHashesAsync` + `HandleCallbackTokenRequestAsync` + `HandleCallbackResultAsync` | Ứng dụng host hai endpoint. |
 
-Phạm vi: chỉ SHA-256 hash. SDK không dựng chữ ký PDF và không kèm thư viện PDF (xem [hướng dẫn ký PDF](docs/mysign/pdf-signing-guidance.md)). Thông tin đăng nhập theo từng người ký và từng đơn vị (lab).
+Phạm vi: chỉ SHA-256 hash. SDK không dựng chữ ký PDF và không kèm thư viện PDF (xem [hướng dẫn ký PDF](https://github.com/ChuKhaLi/ViettelConnect/blob/main/docs/mysign/pdf-signing-guidance.md)). Thông tin đăng nhập theo từng người ký và từng đơn vị (lab).
+
+## Cài đặt
+
+```
+dotnet add package ViettelConnect.MySign
+```
+
+Hỗ trợ `net8.0` trở lên. Phụ thuộc chỉ gồm `Microsoft.Extensions.*` và `System.Text.Json`; không kèm thư viện PDF.
 
 ## Dùng thử
-
-Chưa có gói NuGet; tham chiếu project `src/ViettelConnect.MySign.Client`.
 
 ```csharp
 services.AddViettelMySign(configuration);   // mục "Viettel:MySign"
@@ -28,7 +50,7 @@ var result = await client.SignHashesAsync(new SignHashesRequestDto(
     [new HashDocumentDto("doc-1", "Biên bản thí nghiệm", sha256)]));
 ```
 
-Bí mật đọc từ user-secrets hoặc biến môi trường, không ghi vào file. Xem [bắt đầu](docs/mysign/getting-started.md), `samples/ViettelConnect.MySign.Sample.Console` (liệt kê chứng thư, ký mã băm một file) và `samples/ViettelConnect.MySign.Sample.Api` (hai endpoint callback).
+Bí mật đọc từ user-secrets hoặc biến môi trường, không ghi vào file. Xem [bắt đầu](https://github.com/ChuKhaLi/ViettelConnect/blob/main/docs/mysign/getting-started.md), `samples/ViettelConnect.MySign.Sample.Console` (liệt kê chứng thư, ký mã băm một file) và `samples/ViettelConnect.MySign.Sample.Api` (hai endpoint callback).
 
 > **Sample API chỉ để demo:** endpoint `POST /viettel/sign` của `Sample.Api` **không có xác thực** — ai gọi được nó đều đẩy được lời nhắc ký lên điện thoại người ký đã cấu hình. Ứng dụng thật phải bảo vệ endpoint khởi tạo ký (xác thực, kiểm tra người dùng đúng là người ký, chống lạm dụng). Sample trả 400 cho lỗi `Validation` (đầu vào của người gọi), 502 cho các lỗi MySign khác.
 
@@ -55,7 +77,11 @@ dotnet test ViettelConnect.slnx
 dotnet format ViettelConnect.slnx --verify-no-changes
 ```
 
-Test tài khoản thật (`RealAccount`) chỉ chạy khi có đủ `VIETTEL_MYSIGN_CLIENT_ID`, `VIETTEL_MYSIGN_CLIENT_SECRET`, `VIETTEL_MYSIGN_PROFILE_ID`, `VIETTEL_MYSIGN_USER_ID` (tuỳ chọn `VIETTEL_MYSIGN_BASE_URL`); người ký phải xác nhận trên điện thoại. Thiếu biến thì test hiện Skipped. `VIETTEL_MYSIGN_USER_ID` là tên tài khoản MySign của người ký — với tài khoản cá nhân thực tế là **số CCCD, không kèm tiền tố** (không phải email, số điện thoại hay dạng `MST_...` như ví dụ trong tài liệu). Workflow `integration.yml` chỉ chạy tay; `release.yml` chưa dùng (không gắn tag).
+Test tài khoản thật (`RealAccount`) chỉ chạy khi có đủ `VIETTEL_MYSIGN_CLIENT_ID`, `VIETTEL_MYSIGN_CLIENT_SECRET`, `VIETTEL_MYSIGN_PROFILE_ID`, `VIETTEL_MYSIGN_USER_ID` (tuỳ chọn `VIETTEL_MYSIGN_BASE_URL`); người ký phải xác nhận trên điện thoại. Thiếu biến thì test hiện Skipped. `VIETTEL_MYSIGN_USER_ID` là tên tài khoản MySign của người ký — với tài khoản cá nhân thực tế là **số CCCD, không kèm tiền tố** (không phải email, số điện thoại hay dạng `MST_...` như ví dụ trong tài liệu). Workflow `integration.yml` chỉ chạy tay.
+
+## Phát hành
+
+Chỉ chủ dự án phát hành: cập nhật `Version` và mục mới trong [CHANGELOG](https://github.com/ChuKhaLi/ViettelConnect/blob/main/CHANGELOG.md), merge, rồi đẩy tag `vX.Y.Z`. Workflow `release.yml` build, chạy test, đóng gói, **chờ duyệt** (environment `nuget-publish`), rồi đẩy lên nuget.org bằng Trusted Publishing (OIDC, không dùng API key) và tạo GitHub Release. API công khai theo SemVer từ 1.0.0.
 
 ## Câu hỏi gửi Viettel
 
