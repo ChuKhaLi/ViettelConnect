@@ -1,6 +1,7 @@
 using ViettelConnect.MySign.Application.UseCases;
 using ViettelConnect.MySign.Client.Dtos;
 using ViettelConnect.MySign.Domain.Certificates;
+using ViettelConnect.MySign.Domain.Errors;
 using ViettelConnect.MySign.Domain.Signing;
 
 namespace ViettelConnect.MySign.Client.Mapping;
@@ -44,6 +45,27 @@ internal static class DtoMapper
         SignStatus.Rejected => CallbackSignStatus.Rejected,
         SignStatus.TimedOut => CallbackSignStatus.TimedOut,
         SignStatus.Failed => CallbackSignStatus.Failed,
+        _ => throw new ArgumentOutOfRangeException(nameof(s), s, "Unknown sign status."),
+    };
+
+    public static SignStatusDto ToDto(SignStatusResult r) =>
+        new(ToTransactionStatus(r.Status), ToDto(r.Signatures), ToFailureReason(r.FailureCategory), r.RawStatus);
+
+    private static SignFailureReason? ToFailureReason(MySignErrorCategory? category) => category switch
+    {
+        null => null,
+        MySignErrorCategory.InsufficientQuota => SignFailureReason.InsufficientQuota,
+        MySignErrorCategory.CertificateInvalid => SignFailureReason.CertificateInvalid,
+        _ => SignFailureReason.SignFailed,
+    };
+
+    private static SignTransactionStatus ToTransactionStatus(SignStatus s) => s switch
+    {
+        SignStatus.Pending => SignTransactionStatus.Pending,
+        SignStatus.Succeeded => SignTransactionStatus.Succeeded,
+        SignStatus.Rejected => SignTransactionStatus.Rejected,
+        SignStatus.TimedOut => SignTransactionStatus.TimedOut,
+        SignStatus.Failed => SignTransactionStatus.Failed,
         _ => throw new ArgumentOutOfRangeException(nameof(s), s, "Unknown sign status."),
     };
 

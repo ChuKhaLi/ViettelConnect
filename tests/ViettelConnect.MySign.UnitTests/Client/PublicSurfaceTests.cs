@@ -64,7 +64,7 @@ public class PublicSurfaceTests
         {
             "IViettelMySignClient", "ServiceCollectionExtensions", "CertificateDto", "HashDocumentDto",
             "SignHashesRequestDto", "SignHashesResultDto", "DocumentSignatureDto", "BeginSignResultDto",
-            "CallbackResponseDto", "CallbackSignOutcomeDto",
+            "CallbackResponseDto", "CallbackSignOutcomeDto", "SignStatusDto", "SignTransactionStatus", "SignFailureReason",
         })
         {
             Assert.Contains(expected, names);

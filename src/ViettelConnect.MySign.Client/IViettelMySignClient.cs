@@ -31,6 +31,26 @@ public interface IViettelMySignClient
     Task<SignHashesResultDto> SignHashesAsync(SignHashesRequestDto request, CancellationToken ct = default);
 
     /// <summary>
+    /// Kiểu hỏi trạng thái tách đôi, bước 1: gửi yêu cầu ký rồi trả ngay, không chờ người ký. Luôn dùng kiểu hỏi trạng thái,
+    /// bất kể <c>SignMode</c>. SDK không giữ gì: lưu <see cref="BeginSignResultDto.TransactionId"/>, chuỗi chứng thư và danh
+    /// sách <see cref="HashDocumentDto.DocumentId"/> theo đúng thứ tự để hỏi bằng <see cref="GetSignStatusAsync"/> (có thể ở
+    /// request / tiến trình khác, cùng thông tin đăng nhập).
+    /// </summary>
+    /// <exception cref="MySignException">Đầu vào sai, lỗi đăng nhập/chứng thư hoặc Viettel từ chối yêu cầu.</exception>
+    Task<BeginSignResultDto> SubmitSignHashesAsync(SignHashesRequestDto request, CancellationToken ct = default);
+
+    /// <summary>
+    /// Kiểu hỏi trạng thái tách đôi, bước 2: hỏi trạng thái giao dịch đúng một lần. Kết cục (chờ, đã ký, từ chối, hết hạn,
+    /// thất bại) được trả trong <see cref="SignStatusDto"/>; chữ ký ghép theo vị trí với <paramref name="documentIds"/>.
+    /// </summary>
+    /// <param name="transactionId">Mã giao dịch từ <see cref="SubmitSignHashesAsync"/>.</param>
+    /// <param name="documentIds">DocumentId theo đúng thứ tự đã gửi ở <see cref="SubmitSignHashesAsync"/>.</param>
+    /// <exception cref="MySignException">
+    /// Lỗi của chính lời gọi (mạng, xác thực, Viettel báo giao dịch không tồn tại/hết hạn, số chữ ký không khớp), kèm mã giao dịch.
+    /// </exception>
+    Task<SignStatusDto> GetSignStatusAsync(string transactionId, IReadOnlyList<string> documentIds, CancellationToken ct = default);
+
+    /// <summary>
     /// Bắt đầu ký có callback: gửi yêu cầu rồi trả ngay mã giao dịch. Viettel báo kết quả sau qua hai endpoint callback
     /// của ứng dụng (<see cref="HandleCallbackTokenRequestAsync"/>, <see cref="HandleCallbackResultAsync"/>).
     /// </summary>

@@ -109,7 +109,7 @@ internal sealed class PollSignStatus
 
                     case SignStatus.Failed:
                         throw new MySignException(
-                            FailedCategory(snapshot.RawStatus),
+                            SignHashesSupport.FailedCategory(snapshot.RawStatus),
                             snapshot.RawStatus,
                             $"Yêu cầu ký thất bại (mã trạng thái {snapshot.RawStatus}).",
                             _correlation.Current,
@@ -144,10 +144,4 @@ internal sealed class PollSignStatus
             ? new MySignTimeoutException(ex.Detail, ex.CorrelationId, transactionId, ex.RawCode, ex)
             : new MySignException(ex.Category, ex.RawCode, ex.Detail, ex.CorrelationId, ex, transactionId);
 
-    private static MySignErrorCategory FailedCategory(string? rawStatus) => rawStatus switch
-    {
-        "4005" => MySignErrorCategory.InsufficientQuota,
-        "4006" or "13003" or "13004" => MySignErrorCategory.CertificateInvalid,
-        _ => MySignErrorCategory.SignFailed,
-    };
 }

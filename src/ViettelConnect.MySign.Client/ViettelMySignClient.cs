@@ -10,6 +10,8 @@ internal sealed class ViettelMySignClient : IViettelMySignClient
     private readonly ListCertificates _listCertificates;
     private readonly SignHashes _signHashes;
     private readonly BeginSignHashes _beginSignHashes;
+    private readonly SubmitSignHashes _submitSignHashes;
+    private readonly GetSignStatus _getSignStatus;
     private readonly HandleCallbackTokenRequest _handleCallbackToken;
     private readonly HandleCallbackResult _handleCallbackResult;
 
@@ -17,12 +19,16 @@ internal sealed class ViettelMySignClient : IViettelMySignClient
         ListCertificates listCertificates,
         SignHashes signHashes,
         BeginSignHashes beginSignHashes,
+        SubmitSignHashes submitSignHashes,
+        GetSignStatus getSignStatus,
         HandleCallbackTokenRequest handleCallbackToken,
         HandleCallbackResult handleCallbackResult)
     {
         _listCertificates = listCertificates ?? throw new ArgumentNullException(nameof(listCertificates));
         _signHashes = signHashes ?? throw new ArgumentNullException(nameof(signHashes));
         _beginSignHashes = beginSignHashes ?? throw new ArgumentNullException(nameof(beginSignHashes));
+        _submitSignHashes = submitSignHashes ?? throw new ArgumentNullException(nameof(submitSignHashes));
+        _getSignStatus = getSignStatus ?? throw new ArgumentNullException(nameof(getSignStatus));
         _handleCallbackToken = handleCallbackToken ?? throw new ArgumentNullException(nameof(handleCallbackToken));
         _handleCallbackResult = handleCallbackResult ?? throw new ArgumentNullException(nameof(handleCallbackResult));
     }
@@ -37,6 +43,22 @@ internal sealed class ViettelMySignClient : IViettelMySignClient
     {
         ArgumentNullException.ThrowIfNull(request);
         var result = await _signHashes.ExecuteAsync(DtoMapper.ToRequest(request), ct).ConfigureAwait(false);
+        return DtoMapper.ToDto(result);
+    }
+
+    public async Task<BeginSignResultDto> SubmitSignHashesAsync(SignHashesRequestDto request, CancellationToken ct = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        var result = await _submitSignHashes.ExecuteAsync(DtoMapper.ToRequest(request), ct).ConfigureAwait(false);
+        return DtoMapper.ToDto(result);
+    }
+
+    public async Task<SignStatusDto> GetSignStatusAsync(
+        string transactionId,
+        IReadOnlyList<string> documentIds,
+        CancellationToken ct = default)
+    {
+        var result = await _getSignStatus.ExecuteAsync(transactionId, documentIds, ct).ConfigureAwait(false);
         return DtoMapper.ToDto(result);
     }
 
