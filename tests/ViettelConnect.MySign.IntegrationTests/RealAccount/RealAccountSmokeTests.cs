@@ -12,7 +12,8 @@ namespace ViettelConnect.MySign.IntegrationTests.RealAccount;
 
 /// <summary>
 /// Kiểm tra khói với tài khoản MySign thật (người ký phải bấm xác nhận trên ứng dụng MySign). Chỉ chạy khi có đủ biến môi trường
-/// <c>VIETTEL_MYSIGN_*</c>; tuỳ chọn <c>VIETTEL_MYSIGN_BASE_URL</c>. Chưa từng chạy với tài khoản thật.
+/// <c>VIETTEL_MYSIGN_*</c>; tuỳ chọn <c>VIETTEL_MYSIGN_BASE_URL</c>. <c>VIETTEL_MYSIGN_USER_ID</c> là tên tài khoản MySign
+/// của người ký (tài khoản cá nhân: số CCCD, không tiền tố). Đã chạy thành công với tài khoản thật ngày 15/12/2026.
 /// </summary>
 public class RealAccountSmokeTests
 {

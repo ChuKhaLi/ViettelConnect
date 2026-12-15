@@ -45,6 +45,11 @@ internal static class ErrorMapper
         }
 
         var detail = $"MySign {operation} failed (HTTP {httpStatus}, code {code ?? "<none>"}).";
+        if (MySignErrorCatalog.Hint(code) is { } hint)
+        {
+            detail += " " + hint;
+        }
+
         if (includeRaw && !string.IsNullOrEmpty(rawBody))
         {
             detail += " Raw response: " + Scrub(rawBody, secret);

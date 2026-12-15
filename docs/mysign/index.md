@@ -10,7 +10,7 @@ permalink: /mysign/
 
 Facade `IViettelMySignClient`: liệt kê chứng thư, ký mã băm (đồng bộ / hỏi trạng thái), bắt đầu ký có callback và xử lý hai endpoint callback.
 
-> **Chưa phát hành, chưa kiểm chứng với tài khoản Viettel thật.**
+> **Chưa phát hành.** Kiểu ký hỏi trạng thái đã chạy thành công với tài khoản MySign thật (15/12/2026); kiểu đồng bộ và callback chưa.
 
 ## Hướng dẫn
 

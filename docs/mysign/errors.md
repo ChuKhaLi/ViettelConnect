@@ -19,7 +19,7 @@ Thông điệp lỗi thô của Viettel **không** nằm trong `Detail` trừ kh
 
 | `Category` | Ý nghĩa | Gợi ý xử lý |
 | --- | --- | --- |
-| `Authentication` | Sai client / secret / profile / user / token | Kiểm tra cấu hình, đừng thử lại mù quáng. |
+| `Authentication` | Sai client / secret / profile / user / token. Mã `59009` (HTTP 404): `user_id` không tồn tại hoặc tài khoản/chứng thư chưa kích hoạt xong. | Kiểm tra cấu hình, đừng thử lại mù quáng. |
 | `Validation` | Thiếu hoặc sai tham số | Sửa yêu cầu. |
 | `NoActiveCertificate` | Không có chứng thư còn hiệu lực | Kiểm tra tài khoản MySign. |
 | `CertificateInvalid` | Khoá hoặc chuỗi chứng thư có vấn đề | Liên hệ Viettel-CA. |

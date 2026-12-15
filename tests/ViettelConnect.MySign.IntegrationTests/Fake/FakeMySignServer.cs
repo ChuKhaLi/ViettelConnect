@@ -233,7 +233,9 @@ internal sealed class FakeMySignServer : IAsyncDisposable
                     ["status"] = "valid",
                     ["certificates"] = c.Chain.Select(Convert.ToBase64String).ToArray(),
                     ["issuerDN"] = c.IssuerDn,
-                    ["SerialNumber"] = c.SerialNumber,
+                    // MySign thật (15/12/2026) trả "serialNumber"; tài liệu v1.8 không nhất quán (ví dụ "SerialNumber", bảng
+                    // "cert/serialNumber"). SDK đọc không phân biệt hoa/thường; cả hai cách viết có unit test riêng.
+                    ["serialNumber"] = c.SerialNumber,
                     ["subjectDN"] = c.SubjectDn,
                     ["validFrom"] = c.ValidFrom,
                     ["validTo"] = c.ValidTo,
@@ -242,6 +244,13 @@ internal sealed class FakeMySignServer : IAsyncDisposable
                 ["multisign"] = "2147483647",
                 ["credential_id"] = c.CredentialId,
                 ["SCAL"] = "2",
+
+                // Trường SDK không dùng (ba trường đầu có trong tài liệu, main_product_code thì không): SDK phải bỏ qua,
+                // không lộ ra API công khai hay log.
+                ["phone_number"] = "0900000000",
+                ["subscriber_id"] = "CA_MYSIGN000000000000_0",
+                ["sign_package"] = "MS_VAS_HCC",
+                ["main_product_code"] = "FAKE_PRODUCT",
             }).ToArray();
             await Write(ctx, 200, JsonSerializer.Serialize(array));
         });

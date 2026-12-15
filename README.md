@@ -2,7 +2,7 @@
 
 Community .NET SDK cho dịch vụ chữ ký số từ xa **Viettel MySign** (`ViettelConnect.MySign`): ký mã băm SHA-256, người ký duyệt từng yêu cầu trên ứng dụng MySign.
 
-> **Chưa phát hành và chưa kiểm chứng với tài khoản Viettel thật.** Chưa có gói trên nuget.org; API công khai chưa ổn định. Dự án chưa có tài khoản MySign: mọi hành vi chỉ được kiểm tra với máy chủ MySign giả nằm trong repo (`tests/ViettelConnect.MySign.IntegrationTests/Fake`). Không có gì ở đây được coi là chạy đúng với MySign thật cho tới khi chạy thật xong.
+> **Chưa phát hành.** Chưa có gói trên nuget.org; API công khai chưa ổn định. Ngày 15/12/2026 đã chạy thành công `RealAccountSmokeTests` với tài khoản MySign thật: đăng nhập, liệt kê chứng thư, ký một mã băm kiểu **hỏi trạng thái** (`async = 2`), chữ ký kiểm được bằng khoá công khai của chứng thư. Kiểu **đồng bộ** và **callback** vẫn mới chỉ được kiểm với máy chủ MySign giả trong repo (`tests/ViettelConnect.MySign.IntegrationTests/Fake`).
 
 Giấy phép: MIT. Dự án cộng đồng, không liên kết với Viettel-CA.
 
@@ -12,7 +12,7 @@ Giấy phép: MIT. Dự án cộng đồng, không liên kết với Viettel-CA.
 | --- | --- | --- |
 | Liệt kê chứng thư | `ListCertificatesAsync` | Kèm chuỗi chứng thư DER. |
 | Ký mã băm, đồng bộ | `SignHashesAsync` với `SignMode = Synchronous` | Một lời gọi chờ người ký xác nhận. |
-| Ký mã băm, hỏi trạng thái | `SignHashesAsync` với `SignMode = Polling` (mặc định) | Giá trị `async` chưa kiểm chứng (xem câu hỏi gửi Viettel). |
+| Ký mã băm, hỏi trạng thái | `SignHashesAsync` với `SignMode = Polling` (mặc định) | Đã ký thật được với `async = 2` (15/12/2026). |
 | Ký mã băm, callback | `BeginSignHashesAsync` + `HandleCallbackTokenRequestAsync` + `HandleCallbackResultAsync` | Ứng dụng host hai endpoint. |
 
 Phạm vi: chỉ SHA-256 hash. SDK không dựng chữ ký PDF và không kèm thư viện PDF (xem [hướng dẫn ký PDF](docs/mysign/pdf-signing-guidance.md)). Thông tin đăng nhập theo từng người ký và từng đơn vị (lab).
@@ -55,7 +55,7 @@ dotnet test ViettelConnect.slnx
 dotnet format ViettelConnect.slnx --verify-no-changes
 ```
 
-Test tài khoản thật (`RealAccount`) chỉ chạy khi có đủ `VIETTEL_MYSIGN_CLIENT_ID`, `VIETTEL_MYSIGN_CLIENT_SECRET`, `VIETTEL_MYSIGN_PROFILE_ID`, `VIETTEL_MYSIGN_USER_ID` (tuỳ chọn `VIETTEL_MYSIGN_BASE_URL`); người ký phải xác nhận trên điện thoại. Thiếu biến thì test hiện Skipped. Workflow `integration.yml` chỉ chạy tay; `release.yml` chưa dùng (không gắn tag).
+Test tài khoản thật (`RealAccount`) chỉ chạy khi có đủ `VIETTEL_MYSIGN_CLIENT_ID`, `VIETTEL_MYSIGN_CLIENT_SECRET`, `VIETTEL_MYSIGN_PROFILE_ID`, `VIETTEL_MYSIGN_USER_ID` (tuỳ chọn `VIETTEL_MYSIGN_BASE_URL`); người ký phải xác nhận trên điện thoại. Thiếu biến thì test hiện Skipped. `VIETTEL_MYSIGN_USER_ID` là tên tài khoản MySign của người ký — với tài khoản cá nhân thực tế là **số CCCD, không kèm tiền tố** (không phải email, số điện thoại hay dạng `MST_...` như ví dụ trong tài liệu). Workflow `integration.yml` chỉ chạy tay; `release.yml` chưa dùng (không gắn tag).
 
 ## Câu hỏi gửi Viettel
 
@@ -96,3 +96,19 @@ nằm trong repo này. Kết quả đối chiếu:
 - Câu 12: demo chỉ dùng ký đồng bộ (`async = 0`) với thời gian chờ HTTP 120 giây.
 - Demo **không** dùng ký bất đồng bộ, `requests/status` hay callback, nên câu 7, 10, 11 vẫn chưa
   có câu trả lời.
+
+### Quan sát khi chạy với MySign thật (15/12/2026)
+
+- Câu 1/3: Viettel cấp `client_id`/`client_secret`/`profile_id` (`adss:ras:profile:001`) cho **hệ thống
+  tích hợp**, dùng ngay base URL chính `https://remotesigning.viettel.vn`; không có môi trường thử riêng.
+  `user_id` không đi kèm — là tên tài khoản MySign của người ký (tài khoản cá nhân: số CCCD trơn).
+- Câu 7: `async = 2` hoạt động cho kiểu hỏi trạng thái (mặc định của SDK).
+- Câu 4: yêu cầu ký không được xác nhận hết hạn sau khoảng **2 phút**; `requests/status` khi đó trả
+  trạng thái hết hạn (SDK ném `MySignTimeoutException`).
+- `user_id` sai, hoặc tài khoản/chứng thư chưa kích hoạt xong: HTTP 404, mã **`59009`** "User ID does
+  not exist" (không có trong tài liệu v1.8). Ngay sau khi chứng thư vừa được cấp có thể gặp mã này vài
+  phút; lần ký đầu tiên sau khi cấp cũng có thể không hiện trên ứng dụng và hết hạn — thử lại.
+- `certificates/info` trả `serialNumber` (chữ thường; tài liệu viết không nhất quán), có `phone_number`,
+  `subscriber_id`, `sign_package` như tài liệu, và thêm `main_product_code` không có trong tài liệu. SDK
+  không dùng các trường này; `phone_number`/`subscriber_id` được che nếu xuất hiện trong log.
+- Đăng nhập trả `{"access_token": ..., "expires_in": 3600}` (không có `token_type`).
