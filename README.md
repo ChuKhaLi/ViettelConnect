@@ -18,7 +18,7 @@
 
 Community .NET SDK cho dịch vụ chữ ký số từ xa **Viettel MySign** (`ViettelConnect.MySign`): ký mã băm SHA-256, người ký duyệt từng yêu cầu trên ứng dụng MySign.
 
-> Kiểu ký **hỏi trạng thái** (`async = 2`, mặc định) và **đồng bộ** (`async = 0`) đã chạy thành công với tài khoản MySign thật (15/12/2026): đăng nhập, liệt kê chứng thư, ký mã băm, chữ ký kiểm được bằng khoá công khai của chứng thư. Kiểu **callback** (`async = 3`, tuỳ chọn) có trong gói nhưng **chưa kiểm với MySign thật** — mới chỉ kiểm với máy chủ MySign giả trong repo.
+> Kiểu ký **hỏi trạng thái** (`async = 2`, mặc định) và **đồng bộ** (`async = 0`) đã chạy thành công với tài khoản MySign thật (15/12/2026): đăng nhập, liệt kê chứng thư, ký mã băm, chữ ký kiểm được bằng khoá công khai của chứng thư. Kiểu **hỏi trạng thái tách đôi** (`SubmitSignHashesAsync` + `GetSignStatusAsync`, dùng cùng các lời gọi Viettel) và kiểu **callback** (`async = 3`, tuỳ chọn) có trong gói nhưng **chưa chạy với MySign thật** — mới kiểm với máy chủ MySign giả trong repo.
 
 Giấy phép: MIT. Dự án cộng đồng, không liên kết với Viettel-CA.
 
@@ -29,8 +29,8 @@ Giấy phép: MIT. Dự án cộng đồng, không liên kết với Viettel-CA.
 | Liệt kê chứng thư | `ListCertificatesAsync` | Kèm chuỗi chứng thư DER. |
 | Ký mã băm, đồng bộ | `SignHashesAsync` với `SignMode = Synchronous` | Một lời gọi chờ người ký xác nhận. Đã ký thật được (15/12/2026). |
 | Ký mã băm, hỏi trạng thái | `SignHashesAsync` với `SignMode = Polling` (mặc định) | Đã ký thật được với `async = 2` (15/12/2026). |
-| Ký mã băm, hỏi trạng thái tách đôi | `SubmitSignHashesAsync` + `GetSignStatusAsync` | Submit trả ngay mã giao dịch; ứng dụng tự hỏi, mỗi lần một lời gọi. Dùng khi không giữ được request chờ người ký. |
-| Ký mã băm, callback | `BeginSignHashesAsync` + `HandleCallbackTokenRequestAsync` + `HandleCallbackResultAsync` | Ứng dụng host hai endpoint. |
+| Ký mã băm, hỏi trạng thái tách đôi | `SubmitSignHashesAsync` + `GetSignStatusAsync` | Submit trả ngay mã giao dịch; ứng dụng tự hỏi, mỗi lần một lời gọi. Dùng khi không giữ được request chờ người ký. Chưa chạy thật. |
+| Ký mã băm, callback | `BeginSignHashesAsync` + `HandleCallbackTokenRequestAsync` + `HandleCallbackResultAsync` | Ứng dụng host hai endpoint. Tuỳ chọn; chưa chạy thật. |
 
 Phạm vi: chỉ SHA-256 hash. SDK không dựng chữ ký PDF và không kèm thư viện PDF (xem [hướng dẫn ký PDF](https://github.com/ChuKhaLi/ViettelConnect/blob/main/docs/mysign/pdf-signing-guidance.md)). Thông tin đăng nhập theo từng người ký và từng đơn vị (lab).
 
@@ -86,23 +86,19 @@ Chỉ chủ dự án phát hành: cập nhật `Version` và mục mới trong [
 
 ## Câu hỏi gửi Viettel
 
-Khi xin tài khoản tích hợp:
+Đã có câu trả lời (xem [Quan sát khi chạy với MySign thật](#quan-sát-khi-chạy-với-mysign-thật-15122026)):
+môi trường thử / `profile_id` (1, 3), thời gian chờ xác nhận (4), giá trị `async` (7), `document_id` (9),
+thời gian chặn của ký đồng bộ (12).
 
-1. Môi trường thử (UAT/sandbox): base URL, `client_id`/`client_secret` thử, tài khoản `user_id` thử.
-2. `client_id`/`client_secret` cấp theo đơn vị dùng (mỗi lab) hay theo nhà phát triển phần mềm?
-3. `profile_id` lấy ở đâu, có cố định theo loại tài khoản không?
-4. Thời gian chờ xác nhận tối đa trước khi trả mã `4001`.
+Còn mở:
+
+2. `client_id`/`client_secret` cấp theo đơn vị dùng (mỗi lab) hay một cặp cho cả phần mềm?
 5. Tài liệu "ký tự động / lưu phiên" (liên kết trên web đang 404) và điều kiện được bật.
-6. Callback: có yêu cầu whitelist IP / chứng chỉ gì phía đối tác; URL callback và client callback đăng ký theo từng đơn vị hay một lần cho cả phần mềm.
-7. Giá trị `async` đúng cho kiểu hỏi trạng thái: 1 hay 2 (tài liệu ghi cả hai mục).
-
-Các điểm mở phát hiện trong lúc cài đặt:
-
+6. Callback: URL callback khai trong form đăng ký tích hợp hoặc qua đầu mối Viettel (request `signHash` không mang URL). Còn chưa rõ: Viettel gọi API xác thực callback bằng cặp `client_id`/`client_secret` nào (tài liệu mục 3.1 vừa ghi "Mysign cấp" vừa ghi "Do đối tác cung cấp"), có cần whitelist IP / chứng chỉ không.
 8. Tên trường `SAD` trong request `signHash` không có trong các bảng tham số của tài liệu (chỉ suy ra từ các mã lỗi 58064, 58065, 58089 nói về SAD). Tên trường chính xác là gì, khi nào bắt buộc?
-9. `document_id`: bảng tham số ghi kiểu String nhưng ví dụ mẫu lại là số. SDK gửi số thứ tự 1..n theo code demo; vẫn cần Viettel xác nhận. Viettel chấp nhận kiểu nào, trả về kiểu nào?
 10. Endpoint callback: tài liệu ghi phương thức GET nhưng ví dụ có thân JSON; và ghi mã HTTP 400/500 cho lỗi token, trong khi SDK trả HTTP 200 kèm `status_code` khác `"00"`. Viettel mong đợi điều nào?
 11. Viettel có gửi lại callback kết quả nếu phản hồi có `status_code` khác `"00"` không? (SDK trả `"02"` cho bản gửi trùng sau khi giao dịch đã hoàn tất.)
-12. Lời gọi `signHash` đồng bộ chặn tối đa bao lâu? (Mặc định SDK đặt thời gian chờ HTTP = `Polling.TotalTimeout` + 1 phút.)
+13. Kết quả của giao dịch **đã** được người ký xác nhận còn hỏi được qua `requests/status` trong bao lâu (tài liệu chỉ có mã `58092` "transaction is expired")?
 
 ### Đối chiếu với code demo của Viettel (Phụ lục 5 tài liệu v1.8)
 
@@ -116,8 +112,8 @@ nằm trong repo này. Kết quả đối chiếu:
   UTF-8; header `Authorization: Bearer`.
 - `document_id` (câu 9): cả hai demo đều gửi **số nguyên**. SDK đã đổi theo: gửi số thứ tự 1..n
   (JSON number) theo thứ tự tài liệu trong yêu cầu và tự ánh xạ ngược về `DocumentId` của ứng dụng
-  khi nhận kết quả (callback chấp nhận id dạng số hoặc chuỗi số). Vẫn cần Viettel xác nhận hoặc
-  thử ngay khi có tài khoản.
+  khi nhận kết quả (callback chấp nhận id dạng số hoặc chuỗi số). Đã ký thật được với cách gửi này
+  (15/12/2026).
 - Số serial chứng thư trong demo là `serialNumber` (tài liệu ghi `SerialNumber`) — SDK đọc không
   phân biệt hoa thường nên không ảnh hưởng. `expires_in` được demo đọc kiểu số; SDK chấp nhận cả số lẫn chuỗi.
 - Câu 12: demo chỉ dùng ký đồng bộ (`async = 0`) với thời gian chờ HTTP 120 giây.

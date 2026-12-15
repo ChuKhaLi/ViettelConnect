@@ -12,9 +12,11 @@ currently only) package is **`ViettelConnect.MySign`** — remote signing via Vi
   package `MisaConnect.ESign`. Same author, same layering, same tooling. When unsure how to shape
   something, look at how `MisaConnect.ESign` does it first.
 - Design (binding): [docs/superpowers/specs/2026-11-02-viettelconnect-mysign-design.md](docs/superpowers/specs/2026-11-02-viettelconnect-mysign-design.md)
-- Plans: `docs/superpowers/plans/`.
-- First consumer: ELIMS (separate private repo) — its `ViettelCaProvider` (code `"VT"`) will use this
-  SDK. ELIMS integration is a separate project; do not shape this SDK around ELIMS internals.
+- Plans: `docs/superpowers/plans/` (milestone-1 plan, done).
+- Published on nuget.org (`ViettelConnect.MySign`, from 1.0.0; see CHANGELOG for versions).
+- First consumer: ELIMS (separate private repo) — its `ViettelCaProvider` (code `"VT"`) uses this SDK
+  (polling via the split `SubmitSignHashesAsync` + `GetSignStatusAsync`). ELIMS integration is a separate
+  project; do not shape this SDK around ELIMS internals.
 
 ## Viettel API reference
 
@@ -24,11 +26,17 @@ currently only) package is **`ViettelConnect.MySign`** — remote signing via Vi
   `pdftotext -enc UTF-8 -layout`.
 - Base URL `https://remotesigning.viettel.vn/vtss/service`. Endpoints in scope: `ras/v1/login`,
   `certificates/info`, `signHash`, `requests/status`, and the partner-hosted callback pair (async = 3).
-- Known doc traps: async-poll value is `1` in one section and `2` in another (we default to `2`,
-  hidden option, unverified); `document_name` must be base64 < 100 chars of `[A-Za-z0-9_\- ]`
-  only (SDK strips Vietnamese diacritics).
-- **No real Viettel account yet** — everything is verified against the in-repo fake server.
-  Do not claim anything works against real MySign until it has been run against it.
+- Known doc traps: async-poll value is `1` in one section and `2` in another (`2` verified for real);
+  `document_name` must be base64 < 100 chars of `[A-Za-z0-9_\- ]` only (SDK strips Vietnamese
+  diacritics); `certificates/info` really returns `serialNumber` (doc examples say `SerialNumber`).
+- **Real account (Viettel-issued integration params) exists since 2026-12-15**; secrets live only in
+  env vars / GitHub environment `viettel-mysign`, never in files. Verified for real: login,
+  `certificates/info`, polling (`async = 2`) and synchronous (`async = 0`) signing, signature checked
+  against the chain head. **Not yet run for real:** callback (`async = 3`) and the split
+  Submit/GetStatus flow. Do not claim anything works against real MySign until it has been run.
+- Real-account facts: `user_id` of a personal account is the bare 12-digit CCCD (no prefix); leaf
+  certificate subject is `UID=CCCD:<number>, CN=…`; unconfirmed requests expire after ~2 minutes
+  (`58061` for sync); undocumented `59009` = unknown/not-yet-active `user_id`.
 
 ## Hard rules
 
@@ -52,10 +60,11 @@ currently only) package is **`ViettelConnect.MySign`** — remote signing via Vi
 - Unit tests: no network, fast. Integration tests: in-repo MySign fake; real-account tests must
   skip cleanly when credentials env vars are absent.
 
-- Milestone-1 work follows the 12-task plan in `docs/superpowers/plans/`, executed with
-  `superpowers:subagent-driven-development` (or `superpowers:executing-plans`). The plan's
-  **Review Focus** list (long Vietnamese names, unknown poll statuses, two labs in parallel,
-  signature-count mismatch, bad callback tokens) is the set of edge cases every reviewer checks.
+- **Review Focus** (from the milestone-1 plan) is the set of edge cases every reviewer checks: long
+  Vietnamese names, unknown poll statuses, two labs in parallel, signature-count mismatch, bad
+  callback tokens.
+- Releases: bump `Version` + add a CHANGELOG section, merge, then the owner pushes tag `vX.Y.Z`;
+  `release.yml` waits for approval (environment `nuget-publish`) and publishes via Trusted Publishing.
 - Project skills: `viettel-api-lookup` (find a field/code in the local Viettel doc),
   `port-from-misaconnect` (copy a MisaConnect file and strip MISA-only parts).
   Project agent: `mysign-rules-reviewer` (checks a diff against the hard rules above).
@@ -98,6 +107,7 @@ the Client project) that bundles the other three. `LayeringTests` enforce it:
 
 Signing flow: login (per `ClientId|ProfileId|UserId` token-cache key) → `certificates/info` →
 pick certificate → `signHash` with `async` 0 (sync), 2 (poll `requests/status` until signed /
-rejected / `TotalTimeout`; unknown statuses = still pending), or 3 (Viettel calls the partner's
+rejected / `TotalTimeout`; unknown statuses = still pending — or split: `SubmitSignHashesAsync` returns
+the transaction at once and `GetSignStatusAsync` polls exactly once, stateless), or 3 (Viettel calls the partner's
 callback endpoints; callback clients are per tenant via `tenantKey`). The callback core takes and
 returns JSON strings — no ASP.NET Core dependency; hosting is the sample's job.

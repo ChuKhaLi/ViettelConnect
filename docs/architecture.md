@@ -32,7 +32,7 @@ Token cache, nguồn thông tin đăng nhập (`IMySignCredentialsAccessor`), ch
 
 ## Ràng buộc cứng
 
-- Phụ thuộc chỉ `Microsoft.Extensions.*` và `System.Text.Json`; không thư viện PDF, không AGPL/GPL, không Polly/Refit.
+- Nhắm `net8.0` và `net10.0`. Phụ thuộc chỉ `Microsoft.Extensions.*` cùng major với framework (8.x / 10.x) và `System.Text.Json` có sẵn trong framework; không thư viện PDF, không AGPL/GPL, không Polly/Refit.
 - Không bao giờ log hay in `client_secret`, access token, chữ ký, định danh người ký. Thân lỗi thô của Viettel chỉ hiện khi bật `Errors.IncludeRawErrorMessage`.
 - API công khai không lộ chi tiết wire (mã `async`, OID, tên tài liệu base64).
-- Chưa có tài khoản Viettel: kiểm chứng bằng `FakeMySignServer` trong `tests/ViettelConnect.MySign.IntegrationTests`.
+- Mọi hành vi được kiểm bằng `FakeMySignServer` trong `tests/ViettelConnect.MySign.IntegrationTests`; test `RealAccount` chạy với tài khoản MySign thật khi có biến môi trường (đã chạy thật: hỏi trạng thái, đồng bộ).
