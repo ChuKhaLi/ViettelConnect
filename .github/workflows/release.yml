@@ -1,7 +1,7 @@
 name: release
 
-# CHƯA DÙNG: không phát hành gì lên nuget.org cho tới khi ký thật được với Viettel (spec mục 8, mốc 2).
-# Không gắn tag "v*" và không chạy workflow này trước khi chủ dự án chốt.
+# Phát hành lên nuget.org khi đẩy tag "vX.Y.Z" (chủ dự án tự gắn tag). Đăng nhập NuGet bằng Trusted Publishing (OIDC):
+# cần policy trên nuget.org cho repo này, workflow release.yml, environment nuget-publish.
 on:
   push:
     tags:

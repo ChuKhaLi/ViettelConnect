@@ -4,7 +4,7 @@
     <RootNamespace>ViettelConnect.MySign.Client</RootNamespace>
     <AssemblyName>ViettelConnect.MySign.Client</AssemblyName>
     <PackageId>ViettelConnect.MySign</PackageId>
-    <Version>0.1.0</Version>
+    <Version>1.0.0</Version>
     <Description>Community .NET SDK for Viettel MySign remote signing. Signs SHA256 hashes only: the signer approves each request in the MySign mobile app. Supports synchronous, status-polling and callback flows.</Description>
     <IsPackable>true</IsPackable>
     <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);BundleReferencedProjects</TargetsForTfmSpecificBuildOutput>

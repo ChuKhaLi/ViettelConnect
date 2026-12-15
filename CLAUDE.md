@@ -39,8 +39,9 @@ currently only) package is **`ViettelConnect.MySign`** — remote signing via Vi
 - Public API must not leak wire details (`async` codes, OIDs, base64 document names).
 - Credentials are per signer (`user_id`/`profile_id`) **and** per tenant (`client_id`/`client_secret`
   can differ per lab) — never assume one process-wide client pair.
-- **Not published.** No nuget.org tag/publish until real signing against Viettel works (spec §8
-  milestone 2). Public API is not frozen before that.
+- **Published from 1.0.0** (milestone 2 met 2026-12-15: polling + synchronous signed for real). Only
+  the owner tags releases (`vX.Y.Z` triggers `release.yml`). Public API follows SemVer from 1.0.0 — a
+  breaking change needs a major version. Callback mode is still unverified against real MySign; say so.
 - Identifiers (code, files, config keys, branches) in **English**. Vietnamese only for docs/comments
   and user-facing messages.
 
