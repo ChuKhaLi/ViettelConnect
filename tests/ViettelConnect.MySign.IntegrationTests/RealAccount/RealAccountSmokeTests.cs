@@ -18,7 +18,13 @@ namespace ViettelConnect.MySign.IntegrationTests.RealAccount;
 public class RealAccountSmokeTests
 {
     [RealAccountFact]
-    public async Task List_certificates_and_sign_one_hash_verifies_against_chain_head()
+    public Task List_certificates_and_sign_one_hash_verifies_against_chain_head() => SignOneHashAndVerify(SignMode.Polling);
+
+    /// <summary>Kiểu đồng bộ (<c>async = 0</c>): một lời gọi <c>signHash</c> chờ tới khi người ký xác nhận.</summary>
+    [RealAccountFact]
+    public Task Synchronous_sign_one_hash_verifies_against_chain_head() => SignOneHashAndVerify(SignMode.Synchronous);
+
+    private static async Task SignOneHashAndVerify(SignMode mode)
     {
         var baseUrl = Environment.GetEnvironmentVariable("VIETTEL_MYSIGN_BASE_URL");
 
@@ -34,7 +40,7 @@ public class RealAccountSmokeTests
             o.ClientSecret = Environment.GetEnvironmentVariable(RealAccountFactAttribute.ClientSecretVar)!;
             o.ProfileId = Environment.GetEnvironmentVariable(RealAccountFactAttribute.ProfileIdVar)!;
             o.UserId = Environment.GetEnvironmentVariable(RealAccountFactAttribute.UserIdVar)!;
-            o.SignMode = SignMode.Polling;
+            o.SignMode = mode;
         });
 
         await using var provider = services.BuildServiceProvider();
@@ -47,7 +53,7 @@ public class RealAccountSmokeTests
         var hash = SHA256.HashData(Encoding.UTF8.GetBytes($"viettelconnect-smoke-{Guid.NewGuid():N}"));
         var result = await client.SignHashesAsync(new SignHashesRequestDto(
             [new HashDocumentDto("smoke-1", "ViettelConnect smoke test", hash)],
-            Description: "ViettelConnect smoke test"));
+            Description: $"ViettelConnect smoke test ({mode})"));
 
         var signature = Assert.Single(result.Signatures);
         Assert.NotEmpty(result.Certificate.Chain);

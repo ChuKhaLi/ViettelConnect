@@ -2,7 +2,7 @@
 
 Community .NET SDK cho dịch vụ chữ ký số từ xa **Viettel MySign** (`ViettelConnect.MySign`): ký mã băm SHA-256, người ký duyệt từng yêu cầu trên ứng dụng MySign.
 
-> **Chưa phát hành.** Chưa có gói trên nuget.org; API công khai chưa ổn định. Ngày 15/12/2026 đã chạy thành công `RealAccountSmokeTests` với tài khoản MySign thật: đăng nhập, liệt kê chứng thư, ký một mã băm kiểu **hỏi trạng thái** (`async = 2`), chữ ký kiểm được bằng khoá công khai của chứng thư. Kiểu **đồng bộ** và **callback** vẫn mới chỉ được kiểm với máy chủ MySign giả trong repo (`tests/ViettelConnect.MySign.IntegrationTests/Fake`).
+> **Chưa phát hành.** Chưa có gói trên nuget.org; API công khai chưa ổn định. Ngày 15/12/2026 đã chạy thành công `RealAccountSmokeTests` với tài khoản MySign thật: đăng nhập, liệt kê chứng thư, ký một mã băm kiểu **hỏi trạng thái** (`async = 2`) và kiểu **đồng bộ** (`async = 0`), chữ ký kiểm được bằng khoá công khai của chứng thư. Kiểu **callback** (tuỳ chọn) vẫn mới chỉ được kiểm với máy chủ MySign giả trong repo (`tests/ViettelConnect.MySign.IntegrationTests/Fake`).
 
 Giấy phép: MIT. Dự án cộng đồng, không liên kết với Viettel-CA.
 
@@ -11,7 +11,7 @@ Giấy phép: MIT. Dự án cộng đồng, không liên kết với Viettel-CA.
 | Thao tác | API | Ghi chú |
 | --- | --- | --- |
 | Liệt kê chứng thư | `ListCertificatesAsync` | Kèm chuỗi chứng thư DER. |
-| Ký mã băm, đồng bộ | `SignHashesAsync` với `SignMode = Synchronous` | Một lời gọi chờ người ký xác nhận. |
+| Ký mã băm, đồng bộ | `SignHashesAsync` với `SignMode = Synchronous` | Một lời gọi chờ người ký xác nhận. Đã ký thật được (15/12/2026). |
 | Ký mã băm, hỏi trạng thái | `SignHashesAsync` với `SignMode = Polling` (mặc định) | Đã ký thật được với `async = 2` (15/12/2026). |
 | Ký mã băm, callback | `BeginSignHashesAsync` + `HandleCallbackTokenRequestAsync` + `HandleCallbackResultAsync` | Ứng dụng host hai endpoint. |
 
@@ -103,6 +103,9 @@ nằm trong repo này. Kết quả đối chiếu:
   tích hợp**, dùng ngay base URL chính `https://remotesigning.viettel.vn`; không có môi trường thử riêng.
   `user_id` không đi kèm — là tên tài khoản MySign của người ký (tài khoản cá nhân: số CCCD trơn).
 - Câu 7: `async = 2` hoạt động cho kiểu hỏi trạng thái (mặc định của SDK).
+- Câu 12: ký đồng bộ (`async = 0`) chạy thật được; Viettel giữ kết nối tới khi người ký xác nhận, hoặc
+  khoảng **2 phút** rồi trả HTTP 400 mã `58061` (SDK ném `MySignTimeoutException`). Thời gian chờ HTTP
+  mặc định của SDK (`Polling:TotalTimeout` + 1 phút) dư cho việc này.
 - Câu 4: yêu cầu ký không được xác nhận hết hạn sau khoảng **2 phút**; `requests/status` khi đó trả
   trạng thái hết hạn (SDK ném `MySignTimeoutException`).
 - `user_id` sai, hoặc tài khoản/chứng thư chưa kích hoạt xong: HTTP 404, mã **`59009`** "User ID does
